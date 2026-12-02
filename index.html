@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Inspeção v7.8 - Advanced Labs</title>
+    <title>Sistema de Inspeção v7.9 - Advanced Labs</title>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -142,7 +142,7 @@
             <div id="headerLogoPlaceholder" class="logo-placeholder">🏢</div>
             <div>
                 <h1 style="font-size: 18px; margin:0;">Sistema de Inspeção</h1>
-                <p style="font-size: 11px; opacity: 0.8; margin:0;">v7.8 - Dashboard ampliado + resumo por data de fabricação</p>
+                <p style="font-size: 11px; opacity: 0.8; margin:0;">v7.9 - Dashboard ampliado + resumo por data de fabricação</p>
             </div>
         </div>
         <div style="text-align: right; font-size: 12px;">
@@ -431,6 +431,7 @@
                             <option value="Processo de Montagem">Processo de Montagem</option>
                             <option value="Erro de Instalação / Manuseio">Erro de Instalação / Manuseio</option>
                             <option value="Instalação do produto mal feita">Instalação do produto mal feita</option>
+                            <option value="Manutenção / Abertura não autorizada">Manutenção / Abertura não autorizada</option>
                             <option value="Uso Inadequado">Uso Inadequado</option>
                             <option value="Outros">Outros</option>
                         </select></div>
@@ -980,7 +981,7 @@
                 },
                 logo: companyLogoBase64,
                 products: appData,
-                _backupInfo: { version: '7.8', embeddedInPdf: true, externalJsonSavedWithPdf: true, createdAt: new Date().toISOString() }
+                _backupInfo: { version: '7.9', embeddedInPdf: true, externalJsonSavedWithPdf: true, createdAt: new Date().toISOString() }
             };
         }
 
@@ -1330,7 +1331,7 @@
 
                 await addSectionToPDF(doc, document.getElementById('pdf-block-footer'), currentY, margin, pageWidth, pageHeight);
 
-                // v7.8: um único snapshot de dados alimenta o JSON externo e o JSON incorporado no PDF.
+                // v7.9: um único snapshot de dados alimenta o JSON externo e o JSON incorporado no PDF.
                 const exportData = getExportData();
                 const jsonText = JSON.stringify(exportData, null, 2);
                 const jsonBytes = new TextEncoder().encode(jsonText);
@@ -1344,11 +1345,11 @@
                 const pdfLibDoc = await PDFLib.PDFDocument.load(rawPdf);
                 await pdfLibDoc.attach(jsonBytes, backupName, {
                     mimeType: 'application/json',
-                    description: 'Backup completo do projeto do Sistema de Inspecao v7.8',
+                    description: 'Backup completo do projeto do Sistema de Inspecao v7.9',
                     creationDate: new Date(),
                     modificationDate: new Date()
                 });
-                pdfLibDoc.setProducer('Advanced Labs - Sistema de Inspecao v7.8');
+                pdfLibDoc.setProducer('Advanced Labs - Sistema de Inspecao v7.9');
                 pdfLibDoc.setSubject('Relatorio de SAC com JSON externo e backup JSON incorporado');
                 const finalPdfBytes = await pdfLibDoc.save();
 
